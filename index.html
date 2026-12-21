@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XiN74: software as a present for all</title>
+<meta name="description" content="XiNJournal on the desktop and the phone, meeting over your own Wi-Fi. XiNeasel, a visual IDE for novices. Big buttons, nothing changes by itself, nothing lost.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --bg: #FBFAF5; --ink: #1E2A38; --soft: #4A5A6C; --blue: #1A6FB8; --card: #ffffff;
+    --line: #DCE3EA; --gold: #E9A820;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0E1A2B; --ink: #EAF1F8; --soft: #A9BCD0; --blue: #6FB0EE; --card: #15253B; --line: #24384F; }
+    .go { color: #0E1A2B !important; }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 19px/1.6 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 24px 20px 60px; }
+  nav { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 18px 0 8px; }
+  nav a {
+    display: inline-block; padding: 12px 22px; border-radius: 14px; min-height: 48px;
+    background: var(--card); border: 2px solid var(--line); color: var(--ink);
+    text-decoration: none; font-weight: 600;
+  }
+  nav a:hover, nav a:focus-visible { border-color: var(--blue); outline: none; }
+  img.art { width: 100%; height: auto; display: block; border-radius: 18px; }
+  .lead { text-align: center; font-size: 22px; margin: 22px auto 30px; max-width: 760px; }
+  .lead b { color: var(--blue); }
+  section { margin: 56px 0; }
+  h2 { font-size: 30px; margin: 0 0 14px; }
+  h2 span { color: var(--blue); }
+  p { margin: 14px 0; color: var(--soft); }
+  ul { color: var(--soft); padding-left: 1.2em; }
+  li { margin: 6px 0; }
+  strong { color: var(--ink); }
+  .go {
+    display: inline-block; margin-top: 8px; padding: 14px 26px; min-height: 52px; border-radius: 14px;
+    background: var(--blue); color: #fff; text-decoration: none; font-weight: 700;
+  }
+  .go:hover, .go:focus-visible { filter: brightness(1.1); outline: 3px solid var(--gold); outline-offset: 2px; }
+  footer { text-align: center; color: var(--soft); font-size: 16px; margin-top: 40px; }
+  footer a { color: var(--blue); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <img class="art" src="assets/banner.svg" alt="XiN74: software as a present for all">
+
+  <nav aria-label="On this page">
+    <a href="#journal">XiNJournal</a>
+    <a href="#phone">On the phone</a>
+    <a href="#wifi">Wi-Fi</a>
+    <a href="#easel">XiNeasel</a>
+    <a href="#downloads">Downloads</a>
+  </nav>
+
+  <p class="lead">Programs that <b>anyone</b> can use: big buttons, nothing that changes by itself,
+    and nothing ever lost. For novices, for older people, for hands that tremble. <b>For everyone.</b></p>
+
+  <img class="art" src="assets/present.svg" alt="Big buttons, nothing moves by itself, nothing lost, a present for all">
+
+  <section id="journal">
+    <h2>📔 <span>XiNJournal</span>: a journal on the desktop</h2>
+    <img class="art" src="assets/xinjournal.svg" alt="XiNJournal on the desktop: a tree of notes with photos, recordings and attachments">
+    <p>A tree of notes, each with its date, its pictures, its sound recordings and its files.</p>
+    <ul>
+      <li><strong>Today</strong> opens the page of the day, <strong>Dates</strong> shows everything by year and month, and <strong>On this day</strong> shows what you wrote in earlier years.</li>
+      <li><strong>Record</strong> a voice note, which plays right in the app. Put photos in the text and attach any file.</li>
+      <li><strong>Back Up Now</strong> puts the whole journal in one checked zip file. Every note stays an ordinary file in a folder.</li>
+      <li>Windows and Linux; Mac to try. Built with Lazarus and Free Pascal.</li>
+    </ul>
+    <a class="go" href="https://github.com/Xin74/XiNJournal">XiNJournal on GitHub</a>
+  </section>
+
+  <section id="phone">
+    <h2>📱 <span>aXiNJournal</span>: the same journal on the phone</h2>
+    <img class="art" src="assets/axinjournal.svg" alt="aXiNJournal on an Android phone: notes and dates with big buttons">
+    <p>The same notes, dates and tree on Android, with the same folder and page pictures and big buttons. You can take photos with the camera, record sound, and attach files.
+      Two copies of a journal are <strong>merged</strong> when they meet: nothing is lost, and a note changed on both sides is kept twice.</p>
+    <a class="go" href="https://github.com/Xin74/aXiNJournal">aXiNJournal on GitHub</a>
+  </section>
+
+  <section id="wifi">
+    <h2>📶 Desktop and phone meet over <span>your own Wi-Fi</span></h2>
+    <img class="art" src="assets/wifi.svg" alt="The computer and the phone meet over Wi-Fi and show the same number">
+    <p>There's no cloud, no account, and no cable. The computer finds the phone on the Wi-Fi you share. Both show
+      <strong>the same six-digit number</strong>, and if it matches, you touch <strong>Yes</strong>. Everything then travels
+      <strong>encrypted</strong> (X25519 and ChaCha20-Poly1305, written in Pascal and tested against the published test vectors).
+      From the desktop you can also ask the phone for a <strong>photo</strong> or a <strong>recording</strong>, and it arrives straight in the note.</p>
+  </section>
+
+  <section id="easel">
+    <h2>🎨 <span>XiNeasel</span>: a visual IDE for novices</h2>
+    <img class="art" src="assets/xineasel.svg" alt="XiNeasel, a visual IDE for novices: put the parts on the easel">
+    <p>Put the parts on the easel, say what they do, and run it. Every part made for the journals
+      (the Wi-Fi link, sound, pictures, the tree) is built to be reused there.</p>
+    <a class="go" href="https://github.com/Xin74/XiNeasel">XiNeasel on GitHub</a>
+  </section>
+
+  <section id="downloads">
+    <h2>⬇️ Downloads</h2>
+    <img class="art" src="assets/downloads.svg" alt="Downloads for Windows, Linux, Mac and Android: coming soon">
+  </section>
+
+  <img class="art" src="assets/credits.svg" alt="Made in France by Xin74, with precision-guided Claude">
+
+  <footer>
+    <p><a href="https://github.com/Xin74">github.com/Xin74</a></p>
+  </footer>
+</div>
+</body>
+</html>
